@@ -1,4 +1,4 @@
-import json
+import json, os
 from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
@@ -88,4 +88,4 @@ def summary():
     return render_template("summary.html", correct=correct, total=total)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
