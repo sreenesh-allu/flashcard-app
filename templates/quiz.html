@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Quiz</title>
+    </head>
+    <body>
+        <h1>Quiz</h1>
+            {% if card %}
+                <form action="/quiz?deck={{ deck }}&index={{ index }}" method="POST">
+                    <h2>{{ card.question }}</h2>
+                    <input type="text" name="answer" placeholder="Enter your answer">
+                    <button type="submit">Submit</button>
+                </form>
+            {% else %}
+                <form action="/quiz" method="POST">
+                    <select name="deck_name">
+                        {% for deck in decks %}
+                            <option value="{{ deck }}">{{ deck }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">Start Quiz</button>
+                </form>
+            {% endif %}
+        <a href="/">Back to Home</a>
+    </body>
+</html>

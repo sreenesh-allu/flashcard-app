@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Add a Card</title>
+    </head>
+    <body>
+        <h1>Add a Card</h1>
+        <form action="/add-card" method="POST">
+            <select name="deck_name">
+                {% for deck in decks %}
+                    <option value="{{ deck }}">{{ deck }}</option>
+                {% endfor %}
+            </select>
+            <input type="text" name="question" placeholder="Enter question">
+            <input type="text" name="answer" placeholder="Enter answer">
+                <button type="submit">Create Question and Answer</button>
+        </form>
+        <a href="/">Back to Home</a>
+    </body>
+</html>
