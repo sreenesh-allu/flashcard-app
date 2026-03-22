@@ -1,6 +1,6 @@
 # Flashcard Quiz App
 
-A web flashcard app to create dacks with cards to quiz yourself!
+A web flashcard app to create decks with cards to quiz yourself!
 
 ## Features
 - Create decks
